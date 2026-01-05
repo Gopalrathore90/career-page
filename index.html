@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Careers | Mental Health Counseling</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#fff6fb,#f3edff);
+  color:#333;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:32px 0;
+}
+
+/* LOGO */
+.logo-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.logo-text{
+  font-size:30px;
+  letter-spacing:4px;
+  font-weight:700;
+  background:linear-gradient(135deg,#f48fb1,#b388ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom:10px;
+}
+
+.logo-img{
+  width:50px;
+  opacity:0.95;
+  filter:drop-shadow(0 4px 8px rgba(180,120,255,0.4));
+}
+
+.navbar nav a{
+  margin:0 16px;
+  text-decoration:none;
+  color:#555;
+  font-size:13px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.navbar nav a:hover{
+  color:#b388ff;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:90px 20px;
+}
+
+.tagline{
+  color:#c06ccf;
+  font-size:14px;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.hero h1{
+  font-size:38px;
+  font-weight:500;
+}
+
+/* CARDS */
+.cards{
+  max-width:1100px;
+  margin:auto;
+  padding:60px 20px 110px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:40px;
+}
+
+.card{
+  background:#fff;
+  padding:36px;
+  border-radius:22px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.08);
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .45s ease;
+}
+
+.card h2{
+  font-size:20px;
+  margin-bottom:12px;
+}
+
+.card p{
+  font-size:15px;
+  line-height:1.6;
+  margin-bottom:18px;
+}
+
+.card span{
+  font-size:13px;
+  color:#777;
+}
+
+.card button{
+  margin-top:22px;
+  padding:12px 24px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#f48fb1,#b388ff);
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+  transition:.3s ease;
+}
+
+.card button:hover{
+  transform:scale(1.05);
+  opacity:.95;
+}
+
+.card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 26px 46px rgba(0,0,0,0.12);
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo-wrap">
+    <div class="logo-text">FOOTPRINTS</div>
+    <!-- 👇 Image file must be in SAME folder -->
+    <img src="footprint.png" alt="Footprint Logo" class="logo-img">
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">About Us</a>
+    <a href="#">For Patients</a>
+    <a href="#">Careers</a>
+    <a href="#">Internships</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="tagline">EMBARK ON YOUR NEXT CAREER OPPORTUNITY</p>
+  <h1>Mental Health Counseling Careers</h1>
+</section>
+
+<section class="cards">
+
+  <div class="card">
+    <h2>Mental Health Counselor – Internship</h2>
+    <p>Gain hands-on experience under licensed clinicians.</p>
+    <span>For Summer & Fall 2026</span><br>
+    <button>Apply Now</button>
+  </div>
+
+  <div class="card">
+    <h2>Mental Health Counseling – Limited Permit</h2>
+    <p>Opportunity for MHC-LP candidates working toward licensure.</p>
+    <span>For Summer & Fall 2026</span><br>
+    <button>Apply Now</button>
+  </div>
+
+  <div class="card">
+    <h2>Licensed Associate / Professional Counselor</h2>
+    <p>Join a growing team and make a meaningful impact.</p>
+    <span>For Summer & Fall 2026</span><br>
+    <button>Apply Now</button>
+  </div>
+
+  <div class="card">
+    <h2>Licensed Mental Health Clinician</h2>
+    <p>Support clients in a calm and professional environment.</p>
+    <span>For Summer & Fall 2026</span><br>
+    <button>Apply Now</button>
+  </div>
+
+</section>
+
+<script>
+const cards=document.querySelectorAll(".card");
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach((entry,index)=>{
+    if(entry.isIntersecting){
+      setTimeout(()=>{
+        entry.target.style.opacity="1";
+        entry.target.style.transform="translateY(0)";
+      },index*150);
+    }
+  });
+},{threshold:0.2});
+
+cards.forEach(card=>observer.observe(card));
+</script>
+
+<!-- AI CHAT BOT -->
+<style>
+/* Floating Button */
+.chat-bot-btn{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:60px;
+  height:60px;
+  background:linear-gradient(135deg,#f48fb1,#b388ff);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:26px;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,0.25);
+  z-index:9999;
+}
+
+/* Chat Box */
+.chat-box{
+  position:fixed;
+  right:20px;
+  bottom:90px;
+  width:300px;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.25);
+  overflow:hidden;
+  display:none;
+  flex-direction:column;
+  z-index:9999;
+}
+
+/* Header */
+.chat-header{
+  background:linear-gradient(135deg,#f48fb1,#b388ff);
+  color:#fff;
+  padding:12px;
+  font-size:14px;
+  text-align:center;
+}
+
+/* Body */
+.chat-body{
+  padding:15px;
+  font-size:14px;
+}
+
+.chat-body p{
+  margin-bottom:12px;
+}
+
+/* Input */
+.chat-body input{
+  width:100%;
+  padding:8px;
+  margin-bottom:10px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:14px;
+}
+
+/* Button */
+.chat-body button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:20px;
+  background:linear-gradient(135deg,#f48fb1,#b388ff);
+  color:#fff;
+  cursor:pointer;
+}
+</style>
+
+<div class="chat-bot-btn" onclick="toggleChat()">🤖</div>
+
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">
+    👋 Hi! I’m here to help
+  </div>
+  <div class="chat-body" id="chatBody">
+    <p>May I know your name?</p>
+    <input type="text" id="userName" placeholder="Your name">
+    <button onclick="askMobile()">Next</button>
+  </div>
+</div>
+
+<script>
+function toggleChat(){
+  const box=document.getElementById("chatBox");
+  box.style.display = box.style.display==="flex" ? "none" : "flex";
+}
+
+function askMobile(){
+  const name=document.getElementById("userName").value;
+  if(name===""){
+    alert("Please enter your name");
+    return;
+  }
+
+  document.getElementById("chatBody").innerHTML=`
+    <p>Nice to meet you, <b>${name}</b> 😊</p>
+    <p>Please enter your mobile number:</p>
+    <input type="tel" id="userMobile" placeholder="Mobile number">
+    <button onclick="finishChat('${name}')">Submit</button>
+  `;
+}
+
+function finishChat(name){
+  const mobile=document.getElementById("userMobile").value;
+  if(mobile===""){
+    alert("Please enter mobile number");
+    return;
+  }
+
+  document.getElementById("chatBody").innerHTML=`
+    <p>✅ Thank you <b>${name}</b>!</p>
+    <p>Our team will contact you shortly.</p>
+  `;
+
+  console.log("User Name:",name);
+  console.log("Mobile:",mobile);
+}
+</script>
+
+</body>
+</html>
